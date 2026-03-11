@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISC Mastery - Trò Chơi Đào Tạo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <!-- Vòng tròn nền động -->
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+        <div class="bg-shape shape-3"></div>
+
+        <div class="glass-panel" id="app">
+            
+            <!-- Màn hình chào mừng -->
+            <div id="screen-intro" class="screen active">
+                <div class="badge">ĐÀO TẠO L&D</div>
+                <h1 class="title">Bậc Thầy <span class="highlight">DISC</span></h1>
+                <p class="subtitle">Trò chơi phán đoán tâm lý khách hàng dành cho chuyên viên CSKH.</p>
+                <div class="disc-icons">
+                    <div class="icon-box d"><i class="fa-solid fa-fire"></i></div>
+                    <div class="icon-box i"><i class="fa-solid fa-star"></i></div>
+                    <div class="icon-box s"><i class="fa-solid fa-heart"></i></div>
+                    <div class="icon-box c"><i class="fa-solid fa-chart-pie"></i></div>
+                </div>
+                <button class="primary-btn" onclick="startGame()"> Bắt đầu ngay <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <!-- Màn hình câu hỏi -->
+            <div id="screen-question" class="screen hidden">
+                <div class="header">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="stats">
+                        <span class="q-counter">Câu <span id="current-q">1</span>/<span id="total-q">5</span></span>
+                        <span class="score-display">Điểm: <span id="score">0</span></span>
+                    </div>
+                </div>
+
+                <div class="scenario-box">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p id="scenario-text" class="scenario-text">Đang tải tình huống...</p>
+                </div>
+
+                <h3 class="question-prompt" id="question-prompt">Khách hàng này thuộc nhóm tính cách nào?</h3>
+                
+                <div class="options-grid" id="options-container">
+                    <!-- Options will be injected here -->
+                </div>
+            </div>
+
+            <!-- Màn hình phản hồi -->
+            <div id="screen-feedback" class="screen hidden">
+                <div class="feedback-icon" id="feedback-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h2 class="feedback-title" id="feedback-title">Chính xác!</h2>
+                <div class="feedback-card">
+                    <h3 id="feedback-type">Khóm D (Dominance - Thống trị)</h3>
+                    <p id="feedback-desc">Khách hàng nhóm D thường quyết đoán, thẳng thắn, muốn thấy kết quả ngay lập tức và không thích vòng vo.</p>
+                    <div class="tip-box">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div>
+                            <strong>Cách ứng xử:</strong>
+                            <span id="feedback-tip">Đi thẳng vào vấn đề, đưa ra giải pháp giải quyết nhanh chóng thay vì giải thích dài dòng.</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="primary-btn" onclick="nextQuestion()" id="next-btn">Tiếp tục <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <!-- Màn hình kết quả -->
+            <div id="screen-result" class="screen hidden">
+                <i class="fa-solid fa-trophy trophy-icon"></i>
+                <h1 class="title">Hoàn thành!</h1>
+                <p class="subtitle">Bạn đã phân tích xong các tình huống khách hàng.</p>
+                
+                <div class="final-score-box">
+                    <div class="score-label">Tổng điểm</div>
+                    <div class="score-number"><span id="final-score">0</span>/50</div>
+                </div>
+
+                <div class="evaluation" id="evaluation-text">
+                    Tuyệt vời! Bạn là một chuyên gia thấu hiểu khách hàng thực thụ.
+                </div>
+
+                <button class="primary-btn" onclick="resetGame()"><i class="fa-solid fa-rotate-right"></i> Chơi lại</button>
+            </div>
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
